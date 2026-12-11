@@ -1,0 +1,8 @@
+{
+  "description": "A BTS SIO option SISR portfolio website with one page per section, projects categorized by the six competencies to validate, and document uploads for each project that are saved.",
+  "entry": "client/dist/index.html",
+  "name": "Portfolio BTS SIO SISR",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "portfolio-bts-sio-sisr"
+}

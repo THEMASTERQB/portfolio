@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #dfe7f2;
+  --surface: #f4f8fd;
+  --surface2: #e6eef8;
+  --text: #101c2e;
+  --dim: #4c6076;
+  --border: #b9c9dc;
+  --accent: #0369a1;
+  --on-accent: #ffffff;
+  --panel: #0b1220;
+  --panel-surface: #121c2e;
+  --panel-text: #e8eef7;
+  --panel-dim: #93a5bd;
+  --panel-border: #24344d;
+  --radius: 14px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1220;
+    --surface: #121c2e;
+    --surface2: #182540;
+    --text: #e8eef7;
+    --dim: #93a5bd;
+    --border: #24344d;
+    --accent: #22d3ee;
+    --on-accent: #06222b;
+  }
+}
+
+body {
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.mono {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Flux de données le long des liens du schéma réseau */
+@keyframes linkflow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.link-flow {
+  stroke-dasharray: 6 8;
+  animation: linkflow 1.1s linear infinite;
+}
+
+@keyframes nodepulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.node-pulse {
+  animation: nodepulse 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-flow,
+  .node-pulse {
+    animation: none;
+  }
+}
+
+@layer base {
+  button,
+  [role="button"],
+  select,
+  summary,
+  input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
