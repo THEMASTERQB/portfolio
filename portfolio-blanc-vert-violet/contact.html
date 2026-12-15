@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contacter un étudiant en BTS SIO option SISR.">
+  <title>Contact — Portfolio BTS SIO SISR</title>
+  <!-- Style intégré (blanc / vert / violet) : page autonome -->
+  <style>
+/* ==========================================================
+   Portfolio BTS SIO SISR — thème clair
+   Modifie les couleurs ici : tout le site suivra.
+   ========================================================== */
+:root{
+  --bg:#f4f7fb;            /* fond général */
+  --surface:#ffffff;       /* cartes */
+  --ink:#14213d;           /* texte principal */
+  --muted:#5b6b82;         /* texte secondaire */
+  --accent:#6d28d9;        /* bleu principal */
+  --accent-2:#16a34a;      /* turquoise */
+  --accent-soft:#e3f2fb;   /* fond doux */
+  --amber:#f4a259;         /* touche chaude */
+  --border:#dbe5f0;
+  --radius:18px;
+  --shadow:0 14px 34px rgba(20,33,61,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  line-height:1.65;
+  background:
+    linear-gradient(rgba(0,119,182,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,119,182,.05) 1px,transparent 1px),
+    var(--bg);
+  background-size:34px 34px;
+}
+a{color:var(--accent);font-weight:600;text-decoration:none}
+a:hover{text-decoration:underline}
+.skip-link{position:absolute;left:-9999px;background:var(--ink);color:#fff;padding:.6rem 1rem;border-radius:0 0 10px 0}
+.skip-link:focus{left:0}
+
+/* ---------- Navigation en haut ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.8rem clamp(1rem,4vw,3rem);
+  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:.75rem;color:var(--ink)}
+.brand:hover{text-decoration:none}
+.brand strong{display:block;line-height:1.15}
+.brand small{color:var(--muted);letter-spacing:.04em}
+.brand-mark{position:relative;width:42px;height:42px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--border)}
+.brand-mark i{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.brand-mark i:nth-child(1){left:7px;top:7px}
+.brand-mark i:nth-child(2){right:7px;top:16px;background:var(--accent-2)}
+.brand-mark i:nth-child(3){left:15px;bottom:7px;background:var(--amber)}
+.site-nav{display:flex;flex-wrap:wrap;gap:.25rem}
+.site-nav a{color:var(--ink);padding:.5rem .8rem;border-radius:999px;font-weight:600}
+.site-nav a:hover{background:var(--accent-soft);text-decoration:none}
+.site-nav a.active{background:var(--accent);color:#fff}
+.menu-button{display:none;border:1px solid var(--border);background:#fff;border-radius:999px;padding:.55rem 1rem;font-weight:700;cursor:pointer}
+
+main{width:min(1160px,100% - 2rem);margin:0 auto;padding:2.5rem 0 4rem}
+
+/* ---------- Titres ---------- */
+.kicker{margin:0 0 .6rem;color:var(--accent);font-family:Consolas,monospace;font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+h1{margin:0 0 1rem;font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;letter-spacing:-.02em}
+h2{margin:0 0 .8rem;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2}
+h3{margin:.2rem 0 .5rem}
+.lead{max-width:46rem;color:var(--muted);font-size:1.13rem}
+.page-hero{padding:2rem 0 1rem}
+.section{margin-top:3rem}
+.section-head{margin-bottom:1.4rem}
+
+/* ---------- Accueil ---------- */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;padding:2rem 0 1rem}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.6rem 0}
+.button{display:inline-block;padding:.75rem 1.25rem;border:1.5px solid var(--accent);border-radius:999px;color:var(--accent);background:#fff;cursor:pointer;font:inherit;font-weight:700}
+.button:hover{text-decoration:none;background:var(--accent-soft)}
+.button.primary{background:var(--accent);color:#fff}
+.button.primary:hover{background:#005f8f}
+.status-list{display:flex;flex-wrap:wrap;gap:1.2rem;margin:0;padding:0;list-style:none;color:var(--muted);font-weight:600}
+.status-list span{display:inline-block;width:9px;height:9px;margin-right:.45rem;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 4px rgba(0,168,150,.18)}
+.network-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.2rem}
+.network-head{display:flex;justify-content:space-between;font-family:Consolas,monospace;font-size:.8rem;letter-spacing:.1em;color:var(--muted)}
+.online{color:var(--accent-2);font-weight:700}
+.network-card svg{width:100%;height:auto}
+.links path{stroke:#b9d6ea;stroke-width:2.5;stroke-dasharray:6 7;animation:flux 2.4s linear infinite}
+@keyframes flux{to{stroke-dashoffset:-26}}
+.nodes circle{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5}
+.nodes circle:nth-child(2n){stroke:var(--accent-2)}
+.labels text{text-anchor:middle;font-family:Consolas,monospace;font-size:12px;font-weight:700;fill:var(--ink)}
+.terminal{margin:.4rem 0 0;padding:.7rem .9rem;background:#eef6fc;border-radius:10px;font-family:Consolas,monospace;font-size:.9rem}
+.terminal span{color:var(--accent-2);font-weight:700}
+
+/* ---------- Cartes et panneaux ---------- */
+.grid{display:grid;gap:1.2rem}
+.cards-3{grid-template-columns:repeat(3,1fr)}
+.cards-2{grid-template-columns:repeat(2,1fr)}
+.card,.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem}
+.card{transition:transform .2s ease,border-color .2s ease}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card p{color:var(--muted)}
+.card-code{margin:0;color:var(--accent);font-family:Consolas,monospace;font-size:.8rem;font-weight:700;letter-spacing:.1em}
+.two-columns{display:grid;grid-template-columns:1.2fr .8fr;gap:1.2rem;align-items:start}
+dl{margin:0 0 1.2rem}
+dl div{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px dashed var(--border)}
+dt{color:var(--muted);font-weight:600}
+dd{margin:0;text-align:right;font-weight:600}
+.skill-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem}
+.level{flex:none;padding:.2rem .65rem;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:.8rem;font-weight:700}
+.tags{font-family:Consolas,monospace;font-size:.85rem}
+
+/* ---------- Filtres ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.4rem}
+.filter{border:1.5px solid var(--border);background:#fff;color:var(--ink);border-radius:999px;padding:.5rem 1rem;font:inherit;font-weight:700;cursor:pointer}
+.filter:hover{border-color:var(--accent);color:var(--accent)}
+.filter.active{background:var(--accent);border-color:var(--accent);color:#fff}
+[hidden]{display:none!important}
+.empty-message{color:var(--muted);font-style:italic}
+
+/* ---------- Parcours ---------- */
+.timeline{margin:0;padding:0 0 0 1.6rem;list-style:none;border-left:3px solid var(--border)}
+.timeline li{position:relative;margin-bottom:1.6rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem}
+.timeline li::before{content:"";position:absolute;left:-2.08rem;top:1.5rem;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 2px var(--border)}
+.timeline p{color:var(--muted)}
+
+/* ---------- Formulaire ---------- */
+.contact-form label{display:block;margin:.9rem 0 .3rem;font-weight:700}
+.contact-form input,.contact-form textarea{width:100%;padding:.75rem .9rem;border:1.5px solid var(--border);border-radius:12px;font:inherit;background:#fbfdff}
+.contact-form input:focus,.contact-form textarea:focus{outline:3px solid var(--accent-soft);border-color:var(--accent)}
+.contact-form button{margin-top:1.1rem}
+.form-feedback{min-height:1.4em;font-weight:700}
+.form-feedback.error{color:#c0392b}
+.form-feedback.success{color:var(--accent-2)}
+.hint{color:var(--muted);font-size:.92rem}
+
+/* ---------- Pied de page et animations ---------- */
+.site-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:1.6rem clamp(1rem,4vw,3rem);background:#fff;border-top:1px solid var(--border);color:var(--muted)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .links path{animation:none}
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width:900px){
+  .hero,.two-columns{grid-template-columns:1fr}
+  .cards-3,.cards-2{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .menu-button{display:block}
+  .site-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:1rem;background:#fff;border-bottom:1px solid var(--border)}
+  .site-nav.open{display:flex}
+  .site-nav a{padding:.8rem 1rem}
+  dl div{flex-direction:column;gap:.1rem}
+  dd{text-align:left}
+}
+
+
+/* ==========================================================
+   VERSION COULEURS — dégradés vifs, cartes multicolores
+   (la version claire d'origine est conservée dans son
+   propre dossier, celle-ci ne la remplace pas)
+   ========================================================== */
+:root{
+  --bg:#ffffff;
+  --ink:#241b3a;
+  --muted:#5f5a72;
+  --accent:#6d28d9;        /* violet */
+  --accent-2:#059669;      /* cyan */
+  --accent-soft:#ede9fe;
+  --amber:#65a30d;
+  --border:#e6e0f5;
+  --shadow:0 16px 38px rgba(109,40,217,.14);
+  --gradient:linear-gradient(92deg,#6d28d9,#16a34a 45%,#22c55e);
+  --gradient-warm:linear-gradient(92deg,#9333ea,#65a30d);
+}
+body{
+  background:
+    radial-gradient(560px 380px at 8% -60px,rgba(167,139,250,.35),transparent 65%),
+    radial-gradient(560px 380px at 96% 120px,rgba(134,239,172,.40),transparent 65%),
+    radial-gradient(520px 360px at 55% 105%,rgba(196,181,253,.35),transparent 65%),
+    var(--bg);
+}
+
+/* Navigation en dégradé */
+.site-header{background:var(--gradient);border-bottom:none;box-shadow:0 10px 28px rgba(109,40,217,.28)}
+.brand{color:#fff}
+.brand small{color:#ede9fe}
+.brand-mark{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35)}
+.brand-mark i{background:#fff}
+.brand-mark i:nth-child(2){background:#86efac}
+.brand-mark i:nth-child(3){background:#a3e635}
+.site-nav a{color:#f5f3ff}
+.site-nav a:hover{background:rgba(255,255,255,.18);color:#fff}
+.site-nav a.active{background:#fff;color:#6d28d9}
+.menu-button{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);color:#fff}
+
+/* Titres en dégradé */
+.kicker{display:inline-block;padding:.28rem .8rem;border-radius:999px;background:#fff;border:1.5px solid var(--border);color:#6d28d9;box-shadow:var(--shadow)}
+.hero h1,.page-hero h1{
+  background:linear-gradient(92deg,#6d28d9,#16a34a 45%,#9333ea);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.page-hero{padding:2.2rem;border-radius:26px;background:linear-gradient(120deg,#ede9fe,#dcfce7 55%,#dcfce7);border:1px solid var(--border);box-shadow:var(--shadow)}
+.page-hero .lead{color:#45426e}
+
+/* Boutons et filtres */
+.button{border-color:#6d28d9;color:#6d28d9}
+.button:hover{background:var(--accent-soft)}
+.button.primary{background:var(--gradient);border-color:transparent;color:#fff;box-shadow:0 10px 24px rgba(109,40,217,.30)}
+.button.primary:hover{background:var(--gradient-warm)}
+.filter:hover{border-color:#6d28d9;color:#6d28d9}
+.filter.active{background:var(--gradient);border-color:transparent;color:#fff}
+.status-list span{background:#9333ea;box-shadow:0 0 0 4px rgba(147,51,234,.18)}
+.status-list li:nth-child(2) span{background:#059669;box-shadow:0 0 0 4px rgba(5,150,105,.18)}
+.status-list li:nth-child(3) span{background:#65a30d;box-shadow:0 0 0 4px rgba(101,163,13,.20)}
+
+/* Schéma réseau : carte nuit, nœuds néon */
+.network-card{background:linear-gradient(150deg,#1e1b4b,#312e81 60%,#14532d);border:none;color:#ede9fe}
+.network-head{color:#ddd6fe}
+.online{color:#86efac}
+.links path{stroke:rgba(165,243,252,.55)}
+.nodes circle{fill:rgba(255,255,255,.10);stroke:#a78bfa}
+.nodes circle:nth-child(2n){stroke:#4ade80}
+.nodes circle:nth-child(3n){stroke:#a3e635}
+.labels text{fill:#fff}
+.terminal{background:rgba(255,255,255,.10);color:#ede9fe}
+.terminal span{color:#86efac}
+
+/* Cartes multicolores : une couleur par carte */
+.card{border-top:6px solid #6d28d9}
+.grid .card:nth-child(6n+1){border-top-color:#6d28d9;background:linear-gradient(180deg,#f5f3ff,#fff 55%)}
+.grid .card:nth-child(6n+2){border-top-color:#16a34a;background:linear-gradient(180deg,#f0fdf4,#fff 55%)}
+.grid .card:nth-child(6n+3){border-top-color:#059669;background:linear-gradient(180deg,#ecfdf5,#fff 55%)}
+.grid .card:nth-child(6n+4){border-top-color:#059669;background:linear-gradient(180deg,#ecfdf5,#fff 55%)}
+.grid .card:nth-child(6n+5){border-top-color:#65a30d;background:linear-gradient(180deg,#f7fee7,#fff 55%)}
+.grid .card:nth-child(6n+6){border-top-color:#9333ea;background:linear-gradient(180deg,#faf5ff,#fff 55%)}
+.grid .card:nth-child(6n+1) .card-code{color:#6d28d9}
+.grid .card:nth-child(6n+2) .card-code{color:#16a34a}
+.grid .card:nth-child(6n+3) .card-code{color:#059669}
+.grid .card:nth-child(6n+4) .card-code{color:#059669}
+.grid .card:nth-child(6n+5) .card-code{color:#4d7c0f}
+.grid .card:nth-child(6n+6) .card-code{color:#9333ea}
+.level{background:var(--gradient-warm);color:#fff}
+.panel{border-top:6px solid #16a34a}
+.two-columns .panel:nth-child(2){border-top-color:#9333ea}
+a{color:#6d28d9}
+
+/* Parcours : points colorés */
+.timeline{border-left:3px solid #c4b5fd}
+.timeline li:nth-child(4n+1)::before{background:#6d28d9}
+.timeline li:nth-child(4n+2)::before{background:#059669}
+.timeline li:nth-child(4n+3)::before{background:#65a30d}
+.timeline li:nth-child(4n+4)::before{background:#9333ea}
+.timeline li:nth-child(4n+1) .card-code{color:#6d28d9}
+.timeline li:nth-child(4n+2) .card-code{color:#059669}
+.timeline li:nth-child(4n+3) .card-code{color:#4d7c0f}
+.timeline li:nth-child(4n+4) .card-code{color:#9333ea}
+
+/* Formulaire et pied de page */
+.contact-form input:focus,.contact-form textarea:focus{outline:3px solid #ede9fe;border-color:#6d28d9}
+.site-footer{background:linear-gradient(92deg,#1e1b4b,#312e81 60%,#14532d);color:#ddd6fe;border-top:none}
+.site-footer a{color:#86efac}
+
+@media (max-width:760px){
+  .site-nav{background:#312e81;border-bottom:none}
+  .site-nav a{color:#f5f3ff}
+  .page-hero{padding:1.5rem}
+}
+
+
+/* ==========================================================
+   CORRECTIF v2 — robustesse
+   - le contenu reste visible même si script.js ne charge pas
+   - la navigation ne déborde plus sur écran moyen
+   ========================================================== */
+.reveal{opacity:1;transform:none;animation:apparition .55s ease both}
+@keyframes apparition{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.reveal{animation:none}}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){
+  .hero h1,.page-hero h1{color:#6d28d9}
+}
+@media (max-width:1180px){
+  .site-nav a{padding:.45rem .55rem;font-size:.93rem}
+  .brand small{display:none}
+}
+@media (max-width:900px){
+  .hero{gap:1.6rem}
+  .network-card{order:2}
+}
+
+
+/* ==========================================================
+   CORRECTIF v3 — mise en page
+   Cause principale du décalage : la grille de fond de la
+   version claire (background-size:34px) s'appliquait aussi
+   aux halos colorés, qui se répétaient en damier.
+   ========================================================== */
+body{background-size:auto;background-repeat:no-repeat;background-attachment:fixed}
+html,body{overflow-x:hidden}
+.grid>*,.hero>*,.two-columns>*{min-width:0}
+img,svg{max-width:100%}
+
+/* Navigation : bascule en menu dès 1100px pour ne jamais
+   passer sur deux lignes décalées */
+.site-nav{flex-wrap:nowrap}
+.site-nav a{white-space:nowrap}
+@media (max-width:1100px){
+  .menu-button{display:block}
+  .site-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:1rem;background:#312e81;box-shadow:0 18px 30px rgba(46,16,101,.30)}
+  .site-nav.open{display:flex}
+  .site-nav a{padding:.8rem 1rem}
+  .brand small{display:block}
+}
+
+/* Badges de compétence longs (page Projets) : ils passent
+   à la ligne au lieu d'écraser ou dépasser la carte */
+.skill-top{flex-wrap:wrap}
+.level{flex:0 1 auto;max-width:100%;white-space:normal;text-align:center;line-height:1.35;border-radius:14px}
+.project-card .level{flex:1 1 100%;order:2;text-align:left}
+
+/* Titres en dégradé : ne plus rogner les accents/descendantes */
+.hero h1,.page-hero h1{line-height:1.2;padding-bottom:.1em}
+.page-hero{padding:clamp(1.3rem,4vw,2.2rem)}
+
+/* Grilles : paliers intermédiaires au lieu de cartes écrasées */
+@media (max-width:1050px){.cards-3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){.cards-2{grid-template-columns:1fr}}
+@media (max-width:680px){.cards-3{grid-template-columns:1fr}}
+
+/* Détails d'alignement */
+.timeline li::before{left:-2.32rem}
+dl dd{overflow-wrap:anywhere}
+.terminal{overflow-wrap:anywhere}
+.brand{min-width:0}
+.brand strong{white-space:nowrap}
+@media (max-width:420px){
+  .brand strong{font-size:.95rem}
+  .actions .button{width:100%;text-align:center}
+}
+
+
+/* ==========================================================
+   VERSION BLANC / VERT / VIOLET — touches finales
+   ========================================================== */
+body{background-color:#ffffff}
+.site-header{background:linear-gradient(92deg,#6d28d9,#7c3aed 45%,#16a34a)}
+.hero h1,.page-hero h1{background:linear-gradient(92deg,#6d28d9,#9333ea 45%,#16a34a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.page-hero{background:linear-gradient(120deg,#f5f3ff,#ffffff 55%,#ecfdf5)}
+.button.primary{background:linear-gradient(92deg,#16a34a,#059669);box-shadow:0 10px 24px rgba(22,163,74,.30)}
+.button.primary:hover{background:linear-gradient(92deg,#6d28d9,#9333ea)}
+.filter.active{background:linear-gradient(92deg,#6d28d9,#16a34a)}
+.level{background:linear-gradient(92deg,#7c3aed,#16a34a);color:#fff}
+.network-card{background:linear-gradient(150deg,#2e1065,#4c1d95 55%,#14532d)}
+.site-footer{background:linear-gradient(92deg,#2e1065,#4c1d95 55%,#14532d)}
+.card,.panel{background:#ffffff}
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Retour à l'accueil">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><strong>Quentin BIGNES</strong><small>BTS SIO · Option SISR</small></span>
+    </a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+    <nav class="site-nav" id="navigation" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="profil.html">Profil</a>
+        <a href="competences.html">Compétences</a>
+        <a href="projets.html">Projets</a>
+        <a href="stages-parcours.html">Stages & parcours</a>
+        <a href="contact.html" class="active" aria-current="page">Contact</a>
+    </nav>
+  </header>
+  <main id="contenu">
+    <section class="page-hero reveal">
+      <p class="kicker">05 · Contact</p>
+      <h1>Échangeons</h1>
+      <p class="lead">Une question sur mon parcours, mon alternance au SDIS 65 ou un projet ? Écris-moi.</p>
+    </section>
+
+    <section class="section two-columns">
+      <article class="panel reveal">
+        <h2>Mes coordonnées</h2>
+        <dl>
+          <div><dt>Email</dt><dd><a href="mailto:bignes.quentin.sn@gmail.com">bignes.quentin.sn@gmail.com</a></dd></div>
+          <div><dt>Formation</dt><dd>BTS SIO SISR 2<sup>e</sup> année — lycée Marie-Curie</dd></div>
+          <div><dt>Alternance</dt><dd>SDIS 65</dd></div>
+          <div><dt>Mobilité</dt><dd>Permis B, véhiculé</dd></div>
+        </dl>
+      </article>
+      <form class="panel contact-form reveal" data-contact-form novalidate>
+        <h2>Envoyer un message</h2>
+        <label for="nom">Nom</label>
+        <input id="nom" name="nom" type="text" autocomplete="name" required>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" required></textarea>
+        <button class="button primary" type="submit">Préparer l'email</button>
+        <p class="form-feedback" data-form-feedback role="status" aria-live="polite"></p>
+        <p class="hint">Le bouton ouvre ton logiciel de messagerie avec le message pré-rempli.</p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>© <span data-year></span> Quentin BIGNES — Portfolio BTS SIO option SISR</p>
+    <a href="#contenu">Retour en haut ↑</a>
+  </footer>
+  <!-- Script intégré : menu, filtres, formulaire -->
+  <script>
+// ==========================================================
+// Portfolio BTS SIO SISR — interactions
+// ==========================================================
+
+// 1) Menu mobile
+const menuButton = document.querySelector(".menu-button");
+const navigation = document.querySelector(".site-nav");
+
+if (menuButton && navigation) {
+  menuButton.addEventListener("click", () => {
+    const isOpen = navigation.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
+}
+
+// 2) Apparition douce des éléments au défilement
+const revealItems = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  revealItems.forEach((item) => observer.observe(item));
+} else {
+  revealItems.forEach((item) => item.classList.add("visible"));
+}
+
+// 3) Filtres (compétences et projets)
+const filterButtons = document.querySelectorAll(".filter");
+const filterGrid = document.querySelector("[data-filter-grid]");
+const emptyMessage = document.querySelector("[data-empty]");
+
+if (filterGrid && filterButtons.length > 0) {
+  const cards = filterGrid.querySelectorAll("[data-category]");
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      filterButtons.forEach((btn) => btn.classList.remove("active"));
+      button.classList.add("active");
+
+      const choice = button.dataset.filter;
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const show = choice === "Toutes" || card.dataset.category === choice;
+        card.hidden = !show;
+        if (show) {
+          visibleCount += 1;
+          card.classList.add("visible");
+        }
+      });
+
+      if (emptyMessage) emptyMessage.hidden = visibleCount !== 0;
+    });
+  });
+}
+
+// 4) Formulaire de contact : ouvre le logiciel de messagerie
+const contactForm = document.querySelector("[data-contact-form]");
+
+if (contactForm) {
+  const feedback = contactForm.querySelector("[data-form-feedback]");
+
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const name = contactForm.nom.value.trim();
+    const email = contactForm.email.value.trim();
+    const message = contactForm.message.value.trim();
+    const emailIsValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    if (!name || !emailIsValid || !message) {
+      feedback.textContent = "Vérifie ton nom, ton email et ton message avant d'envoyer.";
+      feedback.className = "form-feedback error";
+      return;
+    }
+
+    feedback.textContent = "Parfait, ton logiciel de messagerie va s'ouvrir.";
+    feedback.className = "form-feedback success";
+
+    // À MODIFIER : remplace par ta vraie adresse email
+    const destinataire = "bignes.quentin.sn@gmail.com";
+    const sujet = encodeURIComponent(`Message depuis le portfolio — ${name}`);
+    const corps = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+    window.location.href = `mailto:${destinataire}?subject=${sujet}&body=${corps}`;
+  });
+}
+
+// 5) Année automatique dans le pied de page
+document.querySelectorAll("[data-year]").forEach((element) => {
+  element.textContent = new Date().getFullYear();
+});
+
+  </script>
+</body>
+</html>
